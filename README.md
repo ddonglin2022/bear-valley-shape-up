@@ -46,3 +46,7 @@ AI Browser Game Jam 6 and the make.fun open-world bounty.
 ## License
 
 MIT — see `LICENSE`.
+
+[![make.fun](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/ddonglin2022/bear-valley-shape-up/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/ddonglin2022/bear-valley-shape-up/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)

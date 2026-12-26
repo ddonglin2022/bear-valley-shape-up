@@ -7,6 +7,9 @@ with yellow inner ears and a light-blue bib, exploring a whole valley on foot.
 
 Open `index.html` in any desktop or mobile browser. No network, no build step,
 no dependencies — the entire game is one self-contained HTML file.
+For the make.fun hand-in, `node main.ts` (Node 22) packages `game/` and
+`screenshots/` into the output folder and writes the judges' `dossier.json`;
+set `MAKEFUN_OUTPUT_DIR=out` to try that packaging locally.
 
 ## Controls
 

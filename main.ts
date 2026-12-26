@@ -1,7 +1,13 @@
-// Bear Valley: Shape-Up Adventure — hand-in entrypoint.
-// Copies the finished game and its screenshots to the output folder and
-// writes the dossier the judges read. The game itself lives in game/.
+// Bear Valley: Shape-Up Adventure — hand-in entrypoint, revised by its builder.
+// What this file does, in plain terms: it takes the finished game folder and
+// the four screenshots beside it, copies both into the output folder, and
+// then asks the vendored make.fun library to write dossier.json, the summary
+// the judges actually read. The playable game itself lives in game/index.html
+// (one self-contained file, no network), so this entrypoint never touches
+// gameplay code — it only packages and describes what is already built.
 // Built for the make.fun open-world bounty; also entered in itch.io AI Jam 6.
+// If packaging fails, the refusal report at the bottom lists every cap the
+// entry is over, so a local run tells you exactly what to fix before submit.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -26,6 +32,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Packaging step: mirror game/ and screenshots/ into the output folder.
+// Screenshots are optional on disk here because buildDossier below is the
+// authority that refuses an entry with none — copying only when present
+// lets that refusal surface with a clear message instead of a raw ENOENT.
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
